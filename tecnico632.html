@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Técnico 632 | Assistência Técnica Especializada</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+    --bg: #0a1628;
+    --bg-dark: #06101c;
+    --surface: #0f1f35;
+    --surface2: #152a45;
+    --blue: #1e6bb8;
+    --blue-light: #3b8fd9;
+    --accent: #00b4ff;
+    --text: #ffffff;
+    --text-muted: #a8c0d8;
+    --border: #1e3a5f;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Poppins', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.bg-tech {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background: 
+        radial-gradient(ellipse at 20% 0%, rgba(30, 107, 184, 0.25) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 100%, rgba(0, 180, 255, 0.1) 0%, transparent 45%),
+        var(--bg-dark);
+}
+
+.grid-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image: 
+        linear-gradient(rgba(30, 107, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 107, 184, 0.06) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+}
+
+/* NAVBAR */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(6, 16, 28, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-container {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 0 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.logo-icon {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, var(--blue), var(--accent));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: #fff;
+    box-shadow: 0 0 20px rgba(0, 180, 255, 0.4);
+}
+
+.logo-text {
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: #fff;
+}
+
+.logo-text span {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: 0.3s;
+}
+
+.nav-links a:hover { color: var(--accent); }
+
+.nav-cta {
+    background: linear-gradient(135deg, var(--blue), var(--accent));
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.nav-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(0, 180, 255, 0.4);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 8px;
+}
+
+/* HERO */
+.hero {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    padding: 100px 4% 60px;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 1150px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(30, 107, 184, 0.3);
+    border: 1px solid rgba(0, 180, 255, 0.4);
+    color: var(--accent);
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.hero-badge i {
+    background: var(--blue);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    color: #fff;
+}
+
+.hero h1 {
+    font-size: clamp(1.9rem, 4.5vw, 2.9rem);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.hero h1 .highlight {
+    color: var(--accent);
+}
+
+.hero .subtitle {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.hero .known-as {
+    font-size: 1rem;
+    color: var(--accent);
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.hero-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--blue);
+    color: #fff;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+    margin-bottom: 28px;
+    transition: 0.3s;
+    box-shadow: 0 0 25px rgba(30, 107, 184, 0.4);
+}
+
+.hero-phone:hover {
+    background: var(--blue-light);
+    transform: translateY(-2px);
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 26px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    color: #fff;
+    box-shadow: 0 0 20px rgba(37, 211, 102, 0.35);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 30px rgba(37, 211, 102, 0.5);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--accent);
+    border: 2px solid var(--accent);
+}
+
+.btn-outline:hover {
+    background: rgba(0, 180, 255, 0.1);
+}
+
+.hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-card {
+    background: linear-gradient(160deg, var(--surface) 0%, var(--bg-dark) 100%);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 35px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+.hero-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+.hero-icons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 20px;
+    font-size: 2.5rem;
+    color: var(--accent);
+}
+
+.hero-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+    color: #fff;
+}
+
+.hero-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* SERVIÇOS */
+section { padding: 80px 4%; }
+
+.section-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 50px;
+}
+
+.section-header .tag {
+    display: inline-block;
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.section-header h2 {
+    font-size: clamp(1.6rem, 4vw, 2.3rem);
+    font-weight: 800;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.section-header p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+}
+
+.services-main {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto 50px;
+}
+
+.service-main-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px 24px;
+    text-align: center;
+    transition: 0.35s;
+}
+
+.service-main-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-6px);
+    box-shadow: 0 15px 40px rgba(0, 180, 255, 0.15);
+}
+
+.service-main-card .icon {
+    width: 70px;
+    height: 70px;
+    background: rgba(0, 180, 255, 0.12);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: var(--accent);
+    margin: 0 auto 18px;
+}
+
+.service-main-card h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.service-main-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.service-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 26px 22px;
+    transition: 0.3s;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.service-card:hover {
+    border-color: var(--accent);
+    background: var(--surface2);
+}
+
+.service-card .icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(0, 180, 255, 0.12);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    color: var(--accent);
+    flex-shrink: 0;
+}
+
+.service-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+}
+
+.service-card p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* CTA BOX */
+.cta-box {
+    max-width: 900px;
+    margin: 60px auto 0;
+    background: linear-gradient(135deg, var(--blue) 0%, #0d3a6e 100%);
+    border-radius: 20px;
+    padding: 40px 35px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-box h2 {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 800;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.cta-box h2 span {
+    color: #ffd700;
+}
+
+.cta-box p {
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    opacity: 0.95;
+}
+
+/* SOBRE */
+.about {
+    background: var(--surface);
+}
+
+.about-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.about-text h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+}
+
+.about-text p {
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    font-size: 1.05rem;
+}
+
+.about-text strong { color: var(--accent); }
+
+.about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 25px;
+}
+
+.stat-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.stat-box .number {
+    font-size: 1.7rem;
+    color: var(--accent);
+    font-weight: 800;
+}
+
+.stat-box .label {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.about-visual {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 50px;
+    text-align: center;
+}
+
+.about-visual i {
+    font-size: 6.5rem;
+    color: var(--accent);
+    opacity: 0.9;
+}
+
+/* CONTATO */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.contact-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    transition: 0.3s;
+}
+
+.contact-item:hover {
+    border-color: var(--accent);
+}
+
+.contact-item .icon {
+    width: 50px;
+    height: 50px;
+    background: rgba(0, 180, 255, 0.12);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.contact-item h4 {
+    font-size: 1.05rem;
+    margin-bottom: 3px;
+}
+
+.contact-item a,
+.contact-item p {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 1rem;
+}
+
+.contact-item a:hover { color: var(--accent); }
+
+.contact-cta {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 40px 30px;
+    text-align: center;
+}
+
+.contact-cta h3 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+}
+
+.contact-cta p {
+    color: var(--text-muted);
+    margin-bottom: 25px;
+}
+
+.whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    color: #fff;
+    padding: 16px 28px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: 0.3s;
+    box-shadow: 0 0 25px rgba(37, 211, 102, 0.35);
+}
+
+.whatsapp-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 40px rgba(37, 211, 102, 0.5);
+}
+
+/* FOOTER */
+footer {
+    background: var(--bg-dark);
+    border-top: 1px solid var(--border);
+    padding: 40px 4%;
+    text-align: center;
+}
+
+.footer-logo {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+}
+
+.footer-content p {
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.footer-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.95rem;
+    transition: 0.3s;
+}
+
+.footer-links a:hover { color: var(--accent); }
+
+.copyright {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+/* RESPONSIVO */
+@media (max-width: 900px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        flex-direction: column;
+        padding: 15px 4%;
+        border-bottom: 1px solid var(--border);
+        gap: 0;
+    }
+    .nav-links.active { display: flex; }
+    .nav-links li { border-bottom: 1px solid var(--border); }
+    .nav-links a { display: block; padding: 14px 0; font-size: 1.05rem; }
+    .menu-toggle { display: block; }
+    .nav-cta { display: none; }
+
+    .hero { padding: 95px 4% 50px; min-height: auto; }
+    .hero-content { grid-template-columns: 1fr; text-align: center; gap: 30px; }
+    .hero-buttons { justify-content: center; }
+    .hero-visual { order: -1; }
+    .hero-card { max-width: 340px; margin: 0 auto; }
+
+    .services-main { grid-template-columns: 1fr; }
+    .about-content { grid-template-columns: 1fr; }
+    .about-visual { order: -1; padding: 40px; }
+    .about-visual i { font-size: 5rem; }
+    .contact-grid { grid-template-columns: 1fr; }
+    section { padding: 60px 4%; }
+}
+
+@media (max-width: 500px) {
+    .hero h1 { font-size: 1.7rem; }
+    .hero-phone { font-size: 1.1rem; width: 100%; justify-content: center; }
+    .hero-buttons { flex-direction: column; width: 100%; }
+    .btn { width: 100%; }
+    .services-grid { grid-template-columns: 1fr; }
+    .whatsapp-btn { width: 100%; }
+    .footer-links { flex-direction: column; gap: 12px; }
+    .cta-box { padding: 30px 20px; }
+}
+</style>
+</head>
+<body>
+<div class="bg-tech"></div>
+<div class="grid-bg"></div>
+
+<nav>
+    <div class="nav-container">
+        <a href="#inicio" class="logo">
+            <div class="logo-icon"><i class="fas fa-tools"></i></div>
+            <div class="logo-text">Técnico <span>632</span></div>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#servicos">Serviços</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#contato">Contato</a></li>
+            <li><a href="https://wa.me/5511976289737" target="_blank" style="color:var(--accent);"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+        </ul>
+
+        <a href="https://wa.me/5511976289737" target="_blank" class="nav-cta">
+            <i class="fab fa-whatsapp"></i> WhatsApp
+        </a>
+
+        <button class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars" id="menuIcon"></i>
+        </button>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+    <div class="hero-content">
+        <div class="hero-text">
+            <div class="hero-badge">
+                <i class="fas fa-wrench"></i> Assistência Técnica Especializada
+            </div>
+            <h1>Assistência Técnica<br><span class="highlight">Especializada</span></h1>
+            <p class="subtitle">MONTAGEM, MANUTENÇÃO E CONSERTO DE ELETRÔNICOS</p>
+            <p class="known-as">Elias Nascimento dos Santos — Técnico 632</p>
+            
+            <a href="tel:+5511976289737" class="hero-phone">
+                <i class="fas fa-phone-alt"></i> (11) 97628-9737
+            </a>
+
+            <div class="hero-buttons">
+                <a href="https://wa.me/5511976289737?text=Olá%20Técnico%20632,%20preciso%20de%20assistência%20técnica" target="_blank" class="btn btn-primary">
+                    <i class="fab fa-whatsapp"></i> Chamar no WhatsApp
+                </a>
+                <a href="#servicos" class="btn btn-outline">
+                    <i class="fas fa-cogs"></i> Ver Serviços
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="hero-card">
+                <div class="hero-icons">
+                    <i class="fas fa-laptop"></i>
+                    <i class="fas fa-tv"></i>
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <h3>Não descarte seu aparelho!</h3>
+                <p>Traga para avaliação<br><strong style="color:var(--accent)">SEM COMPROMISSO</strong></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVIÇOS PRINCIPAIS (da foto) -->
+<section id="servicos">
+    <div class="section-header">
+        <div class="tag">O que atendemos</div>
+        <h2>Serviços Especializados</h2>
+        <p>Montagem, manutenção e conserto de eletrônicos</p>
+    </div>
+
+    <div class="services-main">
+        <div class="service-main-card">
+            <div class="icon"><i class="fas fa-laptop"></i></div>
+            <h3>PCs, Notebooks e Periféricos</h3>
+            <p>Computadores, notebooks, monitores, teclados, mouses e muito mais.</p>
+        </div>
+        <div class="service-main-card">
+            <div class="icon"><i class="fas fa-tv"></i></div>
+            <h3>TVs, Micro-ondas e Aparelhos de Som</h3>
+            <p>Televisores, micro-ondas, caixas de som e equipamentos de áudio.</p>
+        </div>
+        <div class="service-main-card">
+            <div class="icon"><i class="fas fa-gamepad"></i></div>
+            <h3>Consoles e Controles</h3>
+            <p>PlayStation, Xbox, Nintendo e controles com defeito.</p>
+        </div>
+    </div>
+
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="icon"><i class="fas fa-tools"></i></div>
+            <div>
+                <h3>Manutenção Geral</h3>
+                <p>Diagnóstico e reparo de diversos eletrônicos.</p>
+            </div>
+        </div>
+        <div class="service-card">
+            <div class="icon"><i class="fas fa-desktop"></i></div>
+            <div>
+                <h3>Formatação e Instalação</h3>
+                <p>Windows, programas e drivers atualizados.</p>
+            </div>
+        </div>
+        <div class="service-card">
+            <div class="icon"><i class="fas fa-shield-virus"></i></div>
+            <div>
+                <h3>Remoção de Vírus</h3>
+                <p>Limpeza completa e proteção do seu equipamento.</p>
+            </div>
+        </div>
+        <div class="service-card">
+            <div class="icon"><i class="fas fa-hdd"></i></div>
+            <div>
+                <h3>Upgrade de Hardware</h3>
+                <p>SSD, memória RAM e melhorias de desempenho.</p>
+            </div>
+        </div>
+        <div class="service-card">
+            <div class="icon"><i class="fas fa-network-wired"></i></div>
+            <div>
+                <h3>Redes e Internet</h3>
+                <p>Configuração de Wi-Fi, roteadores e redes.</p>
+            </div>
+        </div>
+        <div class="service-card">
+            <div class="icon"><i class="fas fa-headset"></i></div>
+            <div>
+                <h3>Suporte Técnico</h3>
+                <p>Atendimento remoto ou presencial.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA da foto -->
+    <div class="cta-box">
+        <h2><span>Não descarte</span> seu aparelho!</h2>
+        <p>Traga para avaliação <strong>SEM COMPROMISSO</strong></p>
+        <a href="https://wa.me/5511976289737?text=Olá,%20quero%20avaliar%20meu%20aparelho" target="_blank" class="btn btn-primary">
+            <i class="fab fa-whatsapp"></i> Solicitar Avaliação
+        </a>
+    </div>
+</section>
+
+<!-- SOBRE -->
+<section class="about" id="sobre">
+    <div class="about-content">
+        <div class="about-text">
+            <div class="tag">Quem sou eu</div>
+            <h2>Elias Nascimento dos Santos</h2>
+            <p>
+                Técnico de Informática e eletrônicos, conhecido como <strong>Técnico 632</strong>. 
+                Trabalho com montagem, manutenção e conserto de computadores, notebooks, 
+                TVs, micro-ondas, aparelhos de som, consoles e periféricos.
+            </p>
+            <p>
+                Atendimento com transparência, orçamento sem compromisso e 
+                foco em recuperar seu aparelho em vez de descartar.
+            </p>
+            <div class="about-stats">
+                <div class="stat-box">
+                    <div class="number">632</div>
+                    <div class="label">Técnico 632</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">100%</div>
+                    <div class="label">Avaliação sem compromisso</div>
+                </div>
+            </div>
+        </div>
+        <div class="about-visual">
+            <i class="fas fa-laptop-code"></i>
+        </div>
+    </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+    <div class="section-header">
+        <div class="tag">Fale comigo</div>
+        <h2>Entre em Contato</h2>
+        <p>Estou pronto para avaliar e consertar seu aparelho</p>
+    </div>
+
+    <div class="contact-grid">
+        <div class="contact-info">
+            <div class="contact-item">
+                <div class="icon"><i class="fas fa-phone-alt"></i></div>
+                <div>
+                    <h4>Telefone / WhatsApp</h4>
+                    <a href="tel:+5511976289737">(11) 97628-9737</a>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="icon"><i class="fas fa-envelope"></i></div>
+                <div>
+                    <h4>E-mail</h4>
+                    <a href="mailto:hackernil632@yahoo.com.br">hackernil632@yahoo.com.br</a>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="icon"><i class="fas fa-user-tie"></i></div>
+                <div>
+                    <h4>Profissional</h4>
+                    <p>Elias Nascimento dos Santos<br>Técnico 632</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-cta">
+            <h3>Precisa de ajuda agora?</h3>
+            <p>Chame no WhatsApp e receba atendimento rápido.</p>
+            <a href="https://wa.me/5511976289737?text=Olá%20Técnico%20632,%20preciso%20de%20assistência%20técnica" target="_blank" class="whatsapp-btn">
+                <i class="fab fa-whatsapp"></i> Conversar no WhatsApp
+            </a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-logo">Técnico 632</div>
+        <p>Elias Nascimento dos Santos — Assistência Técnica Especializada</p>
+        <p>Montagem, Manutenção e Conserto de Eletrônicos</p>
+        <div class="footer-links">
+            <a href="tel:+5511976289737"><i class="fas fa-phone"></i> (11) 97628-9737</a>
+            <a href="mailto:hackernil632@yahoo.com.br"><i class="fas fa-envelope"></i> E-mail</a>
+            <a href="https://wa.me/5511976289737" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        </div>
+        <div class="copyright">
+            © 2025 Técnico 632 — Elias Nascimento dos Santos. Todos os direitos reservados.
+        </div>
+    </div>
+</footer>
+
+<script>
+function toggleMenu() {
+    const links = document.getElementById('navLinks');
+    const icon = document.getElementById('menuIcon');
+    links.classList.toggle('active');
+    icon.className = links.classList.contains('active') ? 'fas fa-times' : 'fas fa-bars';
+}
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('active');
+        document.getElementById('menuIcon').className = 'fas fa-bars';
+    });
+});
+</script>
+</body>
+</html>
